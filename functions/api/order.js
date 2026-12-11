@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
     country: clip(f.get('country'), 40),
     message: clip(f.get('message'), 1200),
   };
-  if (!item || item.status === 'soon') return reply({ status: 'invalid', message: 'That item is not available to order.' }, 400);
+  if (!item || item.status === 'soon' || item.status === 'paused') return reply({ status: 'invalid', message: 'That item is not available to order.' }, 400);
   if (!o.name) return reply({ status: 'invalid', message: 'Add your name.' }, 400);
   if (!EMAIL.test(o.email)) return reply({ status: 'invalid', message: 'Check the email address.' }, 400);
   if (!o.country) return reply({ status: 'invalid', message: 'Choose a country.' }, 400);

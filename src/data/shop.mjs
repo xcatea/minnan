@@ -6,7 +6,7 @@
 // ⚠ Prices and box contents are DRAFTS — confirm with suppliers and shipping quotes before launch.
 // `paypal`: optional PayPal payment link. When empty, customers send an order request
 // and you reply with a payment link.
-// `status`: 'available' | 'preorder' | 'soon' (soon = shown, but no order form).
+// `status`: 'available' | 'preorder' | 'soon' | 'paused' (soon/paused = shown, with no order form).
 
 export const SHOP = {
   currency: 'USD',
@@ -52,11 +52,10 @@ export const ITEMS = [
     name: 'The New Year box',
     zh: '年味盒',
     poj: 'nî-bī',
-    price: 59,
-    priceLabel: 'US$59',
-    priceNote: 'Early price until 20 November. US$69 after. Shipping included',
-    status: 'preorder',
-    preorder: 'Order by 20 December. Ships the first week of January, in time for New Year on 6 February 2027.',
+    price: null,
+    priceLabel: 'Pre-orders paused',
+    priceNote: 'We are not taking new pre-orders for this box at the moment',
+    status: 'paused',
     lead: 'Sweet rice cake, Anxi tea, peanut candy and red envelopes — the New Year table, packed in Fujian and sent across the sea.',
     story:
       'Tikoy on the table, tea for the visitors, red envelopes for the children. In Manila, Penang and Singapore the Hokkien New Year still looks like this. The box carries the pieces that can travel, with a spring couplet for the door.',
@@ -70,8 +69,6 @@ export const ITEMS = [
     ],
     facts: [
       ['Weight', 'About 1.8 kg'],
-      ['Order by', '20 December 2026'],
-      ['Ships', 'First week of January 2027'],
     ],
     word: 'tikoy',
   },

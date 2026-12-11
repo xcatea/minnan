@@ -125,6 +125,9 @@ function orderForm(it) {
   const isFresh = isFreshItem(it);
   const countries = isFresh ? ['Philippines (Manila / Direct Air)', ...SHOP.boxCountries.filter((c) => c !== 'Philippines'), ...SHOP.askCountries] : [...SHOP.boxCountries, ...SHOP.askCountries];
   const waText = `Hello minnan.org, I would like to order: ${it.name} (${it.zh}).`;
+  if (it.status === 'paused') {
+    return '<div class="order-card"><p>Pre-orders for the New Year box are paused. We are not accepting new requests at the moment.</p></div>';
+  }
   if (it.status === 'soon') {
     return `<div class="order-card"><p>Not open for this batch yet. Subscribe to the weekly letter and you will hear first when slots open.</p><a class="text-link" href="#subscribe">Subscribe</a></div>`;
   }
@@ -204,7 +207,9 @@ export function itemPage(it, { css }) {
       name: `${it.name} (${it.zh})`,
       description: it.lead,
       url: `${SITE.url}/shop/${it.key}/`,
-      ...(isFood
+      ...(it.status === 'paused'
+        ? (isFood ? { brand: { '@type': 'Brand', name: 'minnan.org' } } : {})
+        : isFood
         ? {
             brand: { '@type': 'Brand', name: 'minnan.org' },
             offers: {
